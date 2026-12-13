@@ -6,12 +6,13 @@ OVERKILL.exe is a fast-paced, top-down sci-fi arena shooter
 Fight waves of increasingly dangerous enemies, collect XP, unlock upgrades, and push your abilities
 
 Features
-Fast-paced top-down shooting combat.
-Multiple enemy types with different behaviours.
-Automatic OVERKILL power escalation.
-Dash ability with temporary invulnerability.
-XP and level-up upgrade system.
-Neon sci-fi arena atmosphere.
+-Fast-paced top-down shooting combat.
+-Multiple enemy types with different behaviours.
+-Automatic OVERKILL power escalation.
+-Dash ability with temporary invulnerability.
+-XP and level-up upgrade system.
+-Neon sci-fi arena atmosphere.
+
 Controls
 WASD — Move
 Mouse — Aim
