@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://elyjxrromek4"]
+
+[ext_resource type="Script" uid="uid://gst7h3u5o1s1" path="res://scripts/main_menu.gd" id="1_yqorp"]
+[ext_resource type="FontFile" uid="uid://ycmopdb3oag8" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="2_ow34m"]
+[ext_resource type="FontFile" uid="uid://dy7fttj716u5k" path="res://assets/fonts/Rajdhani-Bold.ttf" id="3_l72w3"]
+[ext_resource type="FontFile" uid="uid://bn2db3ngf25c3" path="res://assets/fonts/Orbitron-Medium.ttf" id="4_826wr"]
+[ext_resource type="AudioStream" uid="uid://du8dit3lxnign" path="res://assets/audio/tinytunatunes_scifi_menu_loop_90bpm_Gmin.wav" id="5_l72w3"]
+
+[node name="MainMenu" type="Control" unique_id=1293718004]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqorp")
+
+[node name="BackGround" type="ColorRect" parent="." unique_id=1298208365]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03137255, 0.043137256, 0.078431375, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2109072446]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1125587154]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="CenterContainer/MenuContainer" unique_id=1980558234]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ow34m")
+theme_override_font_sizes/font_size = 96
+text = "OVERKILL.exe
+"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterContainer/MenuContainer" unique_id=1767730703]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -50)
+theme_override_colors/font_color = Color(0.9616973, 0.00051288126, 0.9152184, 1)
+theme_override_fonts/font = ExtResource("3_l72w3")
+theme_override_font_sizes/font_size = 48
+text = "THE SIMULATION CANNOT CONTAIN YOU"
+horizontal_alignment = 1
+
+[node name="VersionLabel" type="Label" parent="CenterContainer/MenuContainer" unique_id=1050947390]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -25)
+text = "v1.0 | SYSTEM OVERLOAD"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="CenterContainer/MenuContainer" unique_id=1560476935]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8614369, 0.929607, 0.2141287, 1)
+theme_override_fonts/font = ExtResource("4_826wr")
+theme_override_font_sizes/font_size = 32
+text = "START GAME
+"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MenuContainer" unique_id=1179555507]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5078546, 0.9983662, 0.62913495, 1)
+theme_override_fonts/font = ExtResource("4_826wr")
+theme_override_font_sizes/font_size = 32
+text = "QUIT"
+
+[node name="MenuMusic" type="AudioStreamPlayer2D" parent="." unique_id=1412125401]
+stream = ExtResource("5_l72w3")
+volume_db = -12.0
+autoplay = true
+
+[connection signal="pressed" from="CenterContainer/MenuContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuContainer/QuitButton" to="." method="_on_quit_button_pressed"]

@@ -1,0 +1,322 @@
+[gd_scene format=3 uid="uid://cdkaxvct0boeg"]
+
+[ext_resource type="PackedScene" uid="uid://vl5ejiho2xrl" path="res://scenes/Player.tscn" id="1_elqb8"]
+[ext_resource type="Script" uid="uid://cxmaohw21awwa" path="res://scripts/main.gd" id="1_lhr70"]
+[ext_resource type="PackedScene" uid="uid://bsi21uo1crn4d" path="res://scenes/Bullet.tscn" id="2_rvslj"]
+[ext_resource type="PackedScene" uid="uid://bxw6lw0bd2cmw" path="res://scenes/Enemies/Chaser.tscn" id="3_0bbpv"]
+[ext_resource type="Script" uid="uid://cx44bt5tsrb0e" path="res://scripts/Enemies/enemy_spawner.gd" id="4_rarhs"]
+[ext_resource type="PackedScene" uid="uid://ceicu2t8afih1" path="res://scenes/Enemies/Runner.tscn" id="5_nxtc6"]
+[ext_resource type="Script" uid="uid://jp65kdv3phq" path="res://scripts/hud.gd" id="5_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://bv4mg8a0u7aka" path="res://scenes/Enemies/Tank.tscn" id="6_jlsqs"]
+[ext_resource type="PackedScene" uid="uid://dch0mgvv7fdsn" path="res://scenes/HUD.tscn" id="8_jlsqs"]
+[ext_resource type="FontFile" uid="uid://bn2db3ngf25c3" path="res://assets/fonts/Orbitron-Medium.ttf" id="9_wp0k4"]
+[ext_resource type="Script" uid="uid://qjtyesv2nfb" path="res://scripts/game_over_ui.gd" id="10_wp0k4"]
+[ext_resource type="AudioStream" uid="uid://bjkspxandxsb5" path="res://assets/audio/tinytunatunes_scifi_combat_loop_120bpm_Gmin.wav" id="12_bjd11"]
+
+[node name="Main" type="Node2D" unique_id=1760084981]
+script = ExtResource("1_lhr70")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1042101941]
+z_index = -10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.09019608, 0.13333334, 1)
+
+[node name="ArenaDecoration" type="Node2D" parent="." unique_id=1009471451]
+z_index = -9
+
+[node name="FloorPanel1" type="Polygon2D" parent="ArenaDecoration" unique_id=769346342]
+color = Color(0.09019608, 0.14117648, 0.2, 1)
+polygon = PackedVector2Array(80, 100, 400, 100, 400, 260, 80, 260)
+
+[node name="FloorPanel2" type="Polygon2D" parent="ArenaDecoration" unique_id=628363005]
+color = Color(0.105882354, 0.16078432, 0.22352941, 1)
+polygon = PackedVector2Array(880, 100, 1200, 100, 1200, 260, 880, 260)
+
+[node name="FloorPanel3" type="Polygon2D" parent="ArenaDecoration" unique_id=1402902656]
+color = Color(0.105882354, 0.16078432, 0.22352941, 1)
+polygon = PackedVector2Array(80, 460, 400, 460, 400, 620, 80, 620)
+
+[node name="FloorPanel4" type="Polygon2D" parent="ArenaDecoration" unique_id=1040345252]
+color = Color(0.105882354, 0.16078432, 0.22352941, 1)
+polygon = PackedVector2Array(880, 460, 1200, 460, 1200, 620, 880, 620)
+
+[node name="Grid" type="Node2D" parent="ArenaDecoration" unique_id=1742483278]
+
+[node name="VerticalLine1" type="Line2D" parent="ArenaDecoration/Grid" unique_id=786436114]
+position = Vector2(160, 0)
+points = PackedVector2Array(0, 0, 0, 720)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="VerticalLine7" type="Line2D" parent="ArenaDecoration/Grid" unique_id=1305407059]
+position = Vector2(1120, 0)
+points = PackedVector2Array(0, 0, 0, 720)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="VerticalLine6" type="Line2D" parent="ArenaDecoration/Grid" unique_id=178126249]
+position = Vector2(960, 0)
+points = PackedVector2Array(0, 0, 0, 720)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="VerticalLine5" type="Line2D" parent="ArenaDecoration/Grid" unique_id=704619562]
+position = Vector2(800, 0)
+points = PackedVector2Array(0, 0, 0, 720)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="VerticalLine4" type="Line2D" parent="ArenaDecoration/Grid" unique_id=722156493]
+position = Vector2(640, 0)
+points = PackedVector2Array(0, 0, 0, 720)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="VerticalLine3" type="Line2D" parent="ArenaDecoration/Grid" unique_id=2045089700]
+position = Vector2(480, 0)
+points = PackedVector2Array(0, 0, 0, 720)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="VerticalLine2" type="Line2D" parent="ArenaDecoration/Grid" unique_id=1391013392]
+position = Vector2(320, 0)
+points = PackedVector2Array(0, 0, 0, 720)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="HorizontalLine1" type="Line2D" parent="ArenaDecoration/Grid" unique_id=691714274]
+position = Vector2(0, 120)
+points = PackedVector2Array(0, 0, 1280, 0)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="HorizontalLine5" type="Line2D" parent="ArenaDecoration/Grid" unique_id=974863752]
+position = Vector2(0, 600)
+points = PackedVector2Array(0, 0, 1280, 0)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="HorizontalLine4" type="Line2D" parent="ArenaDecoration/Grid" unique_id=1292660493]
+position = Vector2(0, 480)
+points = PackedVector2Array(0, 0, 1280, 0)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="HorizontalLine3" type="Line2D" parent="ArenaDecoration/Grid" unique_id=1915270071]
+position = Vector2(0, 360)
+points = PackedVector2Array(0, 0, 1280, 0)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="HorizontalLine2" type="Line2D" parent="ArenaDecoration/Grid" unique_id=589951989]
+position = Vector2(0, 240)
+points = PackedVector2Array(0, 0, 1280, 0)
+width = 1.0
+default_color = Color(0.14117648, 0.27450982, 0.35686275, 1)
+antialiased = true
+
+[node name="ArenaBorders" type="Node2D" parent="ArenaDecoration" unique_id=399836655]
+
+[node name="OuterBorder" type="Line2D" parent="ArenaDecoration/ArenaBorders" unique_id=539430642]
+z_index = 1
+points = PackedVector2Array(40, 40, 1240, 40, 1240, 680, 40, 680, 40, 40)
+width = 4.0
+default_color = Color(0, 0.7490196, 1, 1)
+antialiased = true
+
+[node name="OuterBorderGlow" type="Line2D" parent="ArenaDecoration/ArenaBorders" unique_id=1091803598]
+points = PackedVector2Array(40, 40, 1240, 40, 1240, 680, 40, 680, 40, 40)
+width = 12.0
+default_color = Color(0.08627451, 0.29411766, 0.45882353, 1)
+antialiased = true
+
+[node name="FloorDetails" type="Node2D" parent="ArenaDecoration" unique_id=1732336948]
+
+[node name="EnergyStrip1" type="Line2D" parent="ArenaDecoration/FloorDetails" unique_id=371631123]
+position = Vector2(100, 75)
+points = PackedVector2Array(0, 0, 120, 0)
+width = 5.0
+default_color = Color(0, 0.8117647, 1, 1)
+
+[node name="EnergyStrip2" type="Line2D" parent="ArenaDecoration/FloorDetails" unique_id=51414176]
+position = Vector2(1060, 75)
+points = PackedVector2Array(0, 0, 120, 0)
+width = 5.0
+default_color = Color(0, 0.8117647, 1, 1)
+
+[node name="EnergyStrip3" type="Line2D" parent="ArenaDecoration/FloorDetails" unique_id=1138627327]
+position = Vector2(100, 645)
+points = PackedVector2Array(0, 0, 120, 0)
+width = 5.0
+default_color = Color(0, 0.8117647, 1, 1)
+
+[node name="EnergyStrip4" type="Line2D" parent="ArenaDecoration/FloorDetails" unique_id=1303840757]
+position = Vector2(1060, 645)
+points = PackedVector2Array(0, 0, 120, 0)
+width = 5.0
+default_color = Color(0, 0.8117647, 1, 1)
+
+[node name="Player" parent="." unique_id=1151859258 groups=["player"] instance=ExtResource("1_elqb8")]
+position = Vector2(640, 360)
+bullet_scene = ExtResource("2_rvslj")
+
+[node name="Chaser" parent="." unique_id=62200015 instance=ExtResource("3_0bbpv")]
+position = Vector2(100, 100)
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=1382466793]
+script = ExtResource("4_rarhs")
+chaser_scene = ExtResource("3_0bbpv")
+runner_scene = ExtResource("5_nxtc6")
+tank_scene = ExtResource("6_jlsqs")
+
+[node name="SpawnTimer" type="Timer" parent="EnemySpawner" unique_id=352271799]
+wait_time = 2.0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=797409337]
+script = ExtResource("5_vcsgt")
+player_path = NodePath("../Player")
+
+[node name="UI" type="Control" parent="HUD" unique_id=668521516]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PlayerStats" type="VBoxContainer" parent="HUD/UI" unique_id=1990054102]
+modulate = Color(0.9529412, 0, 0, 1)
+layout_mode = 0
+offset_left = 50.0
+offset_top = 10.0
+offset_right = 300.0
+offset_bottom = 69.0
+theme_override_constants/separation = 10
+
+[node name="HealthContainer" type="VBoxContainer" parent="HUD/UI/PlayerStats" unique_id=1462195824]
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="HealthBar" type="ProgressBar" parent="HUD/UI/PlayerStats/HealthContainer" unique_id=1406012879]
+modulate = Color(1, 0, 0, 1)
+self_modulate = Color(1, 0.14901961, 1, 1)
+custom_minimum_size = Vector2(250, 16)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="HUD/UI/PlayerStats/HealthContainer" unique_id=1712645634]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_wp0k4")
+
+[node name="XPContainer" type="VBoxContainer" parent="HUD/UI" unique_id=1472847552]
+modulate = Color(0.13481408, 0.86973536, 0.79312867, 1)
+layout_mode = 0
+offset_left = 50.0
+offset_top = 70.0
+offset_right = 300.0
+offset_bottom = 139.0
+
+[node name="LevelLabel" type="Label" parent="HUD/UI/XPContainer" unique_id=1287538354]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_wp0k4")
+theme_override_font_sizes/font_size = 20
+text = "LEVEL : 1"
+
+[node name="XPLabel" type="Label" parent="HUD/UI/XPContainer" unique_id=994315022]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_wp0k4")
+text = "0 / 50"
+
+[node name="XPBar" type="ProgressBar" parent="HUD/UI/XPContainer" unique_id=1008580081]
+modulate = Color(0.42745098, 1, 1, 1)
+custom_minimum_size = Vector2(250, 10)
+layout_mode = 2
+max_value = 50.0
+show_percentage = false
+
+[node name="HUD2" parent="." unique_id=142041353 instance=ExtResource("8_jlsqs")]
+offset = Vector2(24, 120)
+transform = Transform2D(1, 0, 0, 1, 24, 120)
+player_path = NodePath("../Player")
+
+[node name="GameOverUI" type="CanvasLayer" parent="." unique_id=549549864]
+process_mode = 3
+script = ExtResource("10_wp0k4")
+
+[node name="Panel" type="Control" parent="GameOverUI" unique_id=1812153924]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="GameOverUI/Panel" unique_id=985732260]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameOverUI/Panel" unique_id=1881428601]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverUI/Panel/CenterContainer" unique_id=2027059275]
+layout_mode = 2
+
+[node name="GameOverLabel" type="Label" parent="GameOverUI/Panel/CenterContainer/VBoxContainer" unique_id=74042134]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.15686275, 0.039215688, 1)
+theme_override_font_sizes/font_size = 56
+text = "SYSTEM FAILURE
+"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="GameOverUI/Panel/CenterContainer/VBoxContainer" unique_id=491303748]
+layout_mode = 2
+text = "THE SIMULATION HAS TERMINATED"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverUI/Panel/CenterContainer/VBoxContainer" unique_id=55618967]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+text = "RESTART
+"
+
+[node name="MainMenuButton" type="Button" parent="GameOverUI/Panel/CenterContainer/VBoxContainer" unique_id=968866917]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+text = "MAIN MENU
+"
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1276140993]
+stream = ExtResource("12_bjd11")
+volume_db = -12.0
+autoplay = true
+
+[connection signal="pressed" from="GameOverUI/Panel/CenterContainer/VBoxContainer/RestartButton" to="GameOverUI" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="GameOverUI/Panel/CenterContainer/VBoxContainer/MainMenuButton" to="GameOverUI" method="_on_main_menu_button_pressed"]

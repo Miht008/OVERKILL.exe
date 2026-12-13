@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bsi21uo1crn4d"]
+
+[ext_resource type="Script" uid="uid://bg7cxv3u5fpnw" path="res://scripts/bullet.gd" id="1_hf8mt"]
+[ext_resource type="Texture2D" uid="uid://ddf43cq3tr6xt" path="res://assets/sprites/laser-orb.png" id="2_p1sfj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iaucf"]
+radius = 6.0
+
+[node name="Bullet" type="Area2D" unique_id=2077585174]
+modulate = Color(0.3826509, 0.9999998, 0.83056283, 1)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_hf8mt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1955773729]
+modulate = Color(0.37716734, 0.99958664, 0.83993906, 1)
+shape = SubResource("CircleShape2D_iaucf")
+debug_color = Color(0, 0.6146772, 0.6074908, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2018148861]
+scale = Vector2(1.5, 1.407)
+texture = ExtResource("2_p1sfj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

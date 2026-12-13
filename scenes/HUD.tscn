@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dch0mgvv7fdsn"]
+
+[ext_resource type="Script" uid="uid://lshbb570dbp6" path="res://scripts/hud2.gd" id="1_qpvh6"]
+[ext_resource type="Script" uid="uid://ctdums3fjy11n" path="res://scripts/level_up_ui.gd" id="2_fls4u"]
+[ext_resource type="FontFile" uid="uid://cq0kusb2wpdyo" path="res://assets/fonts/Orbitron-Bold.ttf" id="3_7hsmw"]
+[ext_resource type="FontFile" uid="uid://b2hadausce2yx" path="res://assets/fonts/Rajdhani-Medium.ttf" id="4_nysna"]
+
+[node name="HUD" type="CanvasLayer" unique_id=142041353]
+script = ExtResource("1_qpvh6")
+
+[node name="UI" type="Control" parent="." unique_id=1768346619]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=982981298]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 25.0
+offset_right = 65.0
+offset_bottom = 79.0
+theme_override_constants/separation = 8
+
+[node name="LevelLabel" type="Label" parent="UI/VBoxContainer" unique_id=918571299]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Level : 1"
+
+[node name="XPBar" type="ProgressBar" parent="UI/VBoxContainer" unique_id=1289285357]
+visible = false
+custom_minimum_size = Vector2(250, 16)
+layout_mode = 2
+max_value = 50.0
+
+[node name="LevelUpUI" type="CanvasLayer" parent="." unique_id=882199189]
+script = ExtResource("2_fls4u")
+
+[node name="LevelUpPanel" type="PanelContainer" parent="LevelUpUI" unique_id=1254517457]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="LevelUpUI/LevelUpPanel" unique_id=1196097457]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelUpUI/LevelUpPanel/CenterContainer" unique_id=1601017398]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Title" type="Label" parent="LevelUpUI/LevelUpPanel/CenterContainer/VBoxContainer" unique_id=1273390062]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7hsmw")
+theme_override_font_sizes/font_size = 36
+text = "LEVEL UP!"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="LevelUpUI/LevelUpPanel/CenterContainer/VBoxContainer" unique_id=143045239]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7hsmw")
+text = "CHOOSE YOUR UPGRADE"
+horizontal_alignment = 1
+
+[node name="UpgradeButtons" type="VBoxContainer" parent="LevelUpUI/LevelUpPanel/CenterContainer/VBoxContainer" unique_id=2012429526]
+layout_mode = 2
+
+[node name="UpgradeButton1" type="Button" parent="LevelUpUI/LevelUpPanel/CenterContainer/VBoxContainer/UpgradeButtons" unique_id=803682744]
+modulate = Color(0.3372549, 1, 1, 1)
+custom_minimum_size = Vector2(350, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_nysna")
+text = "N"
+
+[node name="UpgradeButton2" type="Button" parent="LevelUpUI/LevelUpPanel/CenterContainer/VBoxContainer/UpgradeButtons" unique_id=1884808473]
+modulate = Color(0.3372549, 1, 1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_nysna")
+text = "G"
+
+[node name="UpgradeButton3" type="Button" parent="LevelUpUI/LevelUpPanel/CenterContainer/VBoxContainer/UpgradeButtons" unique_id=1493642096]
+modulate = Color(0.3372549, 1, 1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_nysna")
+text = "A"

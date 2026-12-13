@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bv4mg8a0u7aka"]
+
+[ext_resource type="PackedScene" uid="uid://bbhcl5w53icc6" path="res://scenes/Enemies/EnemyBase.tscn" id="1_ulnti"]
+[ext_resource type="PackedScene" uid="uid://bxwekxxrg5f0o" path="res://scenes/XPOrb.tscn" id="2_blplr"]
+[ext_resource type="Texture2D" uid="uid://c3aiyxdqasd4q" path="res://assets/sprites/drone-g.png" id="3_o46lv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ulnti"]
+radius = 40.0
+
+[node name="Chaser" unique_id=62200015 instance=ExtResource("1_ulnti")]
+speed = 85.0
+max_health = 250.0
+contact_damage = 25.0
+enemy_color = Color(0.2627451, 0.59607846, 0.92941177, 1)
+xp_orb_scene = ExtResource("2_blplr")
+xp_drop_value = 30
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1214204658]
+shape = SubResource("CircleShape2D_ulnti")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=1373173481]
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("3_o46lv")

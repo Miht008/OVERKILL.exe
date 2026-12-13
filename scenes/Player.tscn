@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://vl5ejiho2xrl"]
+
+[ext_resource type="Script" uid="uid://blfl5ks5et585" path="res://scripts/player.gd" id="1_p0vlq"]
+[ext_resource type="Texture2D" uid="uid://cjxq8de813xxr" path="res://assets/sprites/drone-d.png" id="2_v6fml"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5l0f8"]
+radius = 40.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1151859258]
+collision_mask = 2
+script = ExtResource("1_p0vlq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=135312750]
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("2_v6fml")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1252451754]
+shape = SubResource("CircleShape2D_5l0f8")
